@@ -27,6 +27,19 @@ class ViteManifestAssetExtension extends AbstractExtension
         $this->manifest = $manifest;
     }
 
+    public static function fromFile(
+        string $manifestPath,
+    ): ViteManifestAssetExtension {
+        return new self(
+            json_decode(
+                file_get_contents(
+                    $manifestPath
+                ),
+                true
+            )
+        );
+    }
+
     /**
      * @return TwigFunction[]
      */

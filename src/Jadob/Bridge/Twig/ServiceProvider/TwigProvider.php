@@ -6,7 +6,9 @@ namespace Jadob\Bridge\Twig\ServiceProvider;
 
 use Jadob\Bridge\Twig\AppContext;
 use Jadob\Bridge\Twig\Configuration\TwigConfig;
+use Jadob\Bridge\Twig\Extension\PathExtension;
 use Jadob\Bridge\Twig\Extension\TranslationExtension;
+use Jadob\Bridge\Twig\Extension\ViteManifestAssetExtension;
 use Jadob\Bridge\Twig\Extension\WebpackManifestAssetExtension;
 use Jadob\Container\Config\ConfigNodeInterface;
 use Jadob\Contracts\DependencyInjection\ConfigObjectProviderInterface;
@@ -149,12 +151,37 @@ final readonly class TwigProvider implements ServiceProviderInterface, ParentSer
                 );
         }
 
+        if($config->viteManifestExtensionConfig !== null) {
+            $viteManifestConfig = $config->viteManifestExtensionConfig;
+            $builder
+                ->set(ViteManifestAssetExtension::class)
+                ->withTag('twig.extension')
+                ->withFactory(
+                    function(BootstrapInterface $bootstrap) use ($viteManifestConfig): ViteManifestAssetExtension {
+                        $manifestPath = sprintf(
+                            '%s/%s',
+                            rtrim($bootstrap->getRootDir(), '/'),
+                            ltrim($viteManifestConfig->manifestLocation, '/')
+                        );
+
+                        return ViteManifestAssetExtension::fromFile(
+                            manifestPath: $manifestPath
+                        );
+                    }
+                );
+        }
+
         if ($config->translationExtensionEnabled) {
             $builder
                 ->set(TranslationExtension::class)
                 ->withTag('twig.extension')
                 ->autowire();
         }
+
+        $builder
+            ->set(PathExtension::class)
+            ->withTag('twig.extension')
+            ->autowire();
     }
 
     public function getParentServiceProviders(): array
