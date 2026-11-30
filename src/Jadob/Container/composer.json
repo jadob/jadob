@@ -8,6 +8,7 @@
     }
   },
   "require": {
-    "marcj/topsort": "^2.0"
+    "marcj/topsort": "^2.0",
+    "roave/better-reflection": "^6.72"
   }
 }

@@ -30,14 +30,14 @@
     "roave/better-reflection": "^6.71",
     "dynamite/dynamite": "^0.0.7",
     "sentry/sentry": "^4.30",
-    "doctrine/migrations": "^3.9"
+    "doctrine/migrations": "^3.9.8"
   },
   "require-dev": {
     "phpstan/phpstan-strict-rules": "^2.0",
     "phpstan/phpstan": "^2.1",
     "vimeo/psalm": "^6.10",
     "phpunit/phpunit": "^11",
-    "friendsofphp/php-cs-fixer": "^3.75"
+    "friendsofphp/php-cs-fixer": "^3.95.23"
   },
   "autoload": {
     "psr-0": {
