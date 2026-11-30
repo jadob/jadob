@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jadob\Bridge\Doctrine\Orm\ServiceProvider;
 
 use Doctrine\Common\EventManager;
+use Doctrine\DBAL\Connection;
 use Doctrine\ORM\Configuration;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -143,13 +144,14 @@ final readonly class DoctrineOrmProvider implements ServiceProviderInterface, Pa
                 Configuration $config,
                 EventManager $eventManager,
             ) use ($managerConfig, $managerServiceName): ObjectManagerFactoryInterface {
+            ) use ($managerConfig, $managerName): ObjectManagerFactoryInterface {
                 return new ObjectManagerFactory(
                     factory: fn() => new EntityManager(
                         conn: $connectionRegistry->getConnection($managerConfig->dbalConnectionName),
                         config: $config,
                         eventManager: $eventManager,
                     ),
-                    serviceId: $managerServiceName
+                    serviceId: $managerName
                 );
             };
 
