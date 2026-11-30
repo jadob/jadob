@@ -41,7 +41,7 @@ class Kernel
      * @see https://semver.org/
      * @var string
      */
-    public const VERSION = '0.10.1';
+    public const VERSION = '0.10.2';
 
     protected RuntimeInterface $runtime;
 

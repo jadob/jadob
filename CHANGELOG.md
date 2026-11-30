@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+
+## [0.10.2] - 2026-11-30
+
 ### Added
 - [Container] Service definitions now can have attributes defined
 - [Framework] Exception events are now dispatched through an event dispatcher and can be processed in userspace
