@@ -143,11 +143,13 @@ final readonly class DoctrineOrmProvider implements ServiceProviderInterface, Pa
                 ConnectionRegistry $connectionRegistry,
                 Configuration $config,
                 EventManager $eventManager,
-            ) use ($managerConfig, $managerServiceName): ObjectManagerFactoryInterface {
             ) use ($managerConfig, $managerName): ObjectManagerFactoryInterface {
+                /** @var Connection $connection */
+                $connection = $connectionRegistry->getConnection($managerConfig->dbalConnectionName);
+
                 return new ObjectManagerFactory(
                     factory: fn() => new EntityManager(
-                        conn: $connectionRegistry->getConnection($managerConfig->dbalConnectionName),
+                        conn: $connection,
                         config: $config,
                         eventManager: $eventManager,
                     ),
