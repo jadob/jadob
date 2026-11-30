@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+- [Framework] config files returning `Closure` are not being mistaken as returning non-`Closure` objects
 
 ## [0.10.2] - 2026-11-30
 

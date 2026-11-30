@@ -91,7 +91,7 @@ class Application
 
         $userspaceContainerConfig = include $servicesFile;
 
-        if ($userspaceContainerConfig instanceof Closure) {
+        if (!($userspaceContainerConfig instanceof Closure)) {
             throw new LogicException(
                 sprintf(
                     'Container definitions file at %s must return a Closure.',
